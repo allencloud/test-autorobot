@@ -1,0 +1,25 @@
+package main
+
+import "fmt"
+
+// Square 返回 n 的平方
+func Square(n int) int {
+	return n * n
+}
+
+// Cube 返回 n 的立方
+func Cube(n int) int {
+	return n * n * n
+}
+
+func main() {
+	var n int
+	fmt.Print("请输入一个整数: ")
+	if _, err := fmt.Scan(&n); err != nil {
+		fmt.Println("输入无效，请输入一个 int 类型的整数")
+		return
+	}
+
+	fmt.Printf("%d 的平方是: %d\n", n, Square(n))
+	fmt.Printf("%d 的立方是: %d\n", n, Cube(n))
+}

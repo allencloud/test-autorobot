@@ -1,0 +1,49 @@
+package main
+
+import "testing"
+
+func TestSquare(t *testing.T) {
+	tests := []struct {
+		name string
+		n    int
+		want int
+	}{
+		{"正数", 5, 25},
+		{"负数", -3, 9},
+		{"零", 0, 0},
+		{"一", 1, 1},
+		{"负一", -1, 1},
+		{"较大数", 1000, 1000000},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			if got := Square(tt.n); got != tt.want {
+				t.Errorf("Square(%d) = %d, want %d", tt.n, got, tt.want)
+			}
+		})
+	}
+}
+
+func TestCube(t *testing.T) {
+	tests := []struct {
+		name string
+		n    int
+		want int
+	}{
+		{"正数", 5, 125},
+		{"负数", -3, -27},
+		{"零", 0, 0},
+		{"一", 1, 1},
+		{"负一", -1, -1},
+		{"较大数", 100, 1000000},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			if got := Cube(tt.n); got != tt.want {
+				t.Errorf("Cube(%d) = %d, want %d", tt.n, got, tt.want)
+			}
+		})
+	}
+}
