@@ -70,3 +70,26 @@ func TestQuartic(t *testing.T) {
 		})
 	}
 }
+
+func TestQuintic(t *testing.T) {
+	tests := []struct {
+		name string
+		n    int
+		want int
+	}{
+		{"正数", 5, 3125},
+		{"负数", -3, -243},
+		{"零", 0, 0},
+		{"一", 1, 1},
+		{"负一", -1, -1},
+		{"较大数", 100, 10000000000},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			if got := Quintic(tt.n); got != tt.want {
+				t.Errorf("Quintic(%d) = %d, want %d", tt.n, got, tt.want)
+			}
+		})
+	}
+}
