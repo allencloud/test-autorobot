@@ -12,6 +12,11 @@ func Cube(n int) int {
 	return n * n * n
 }
 
+// Quartic 返回 n 的四次方
+func Quartic(n int) int {
+	return n * n * n * n
+}
+
 func main() {
 	var n int
 	fmt.Print("请输入一个整数: ")
@@ -22,4 +27,5 @@ func main() {
 
 	fmt.Printf("%d 的平方是: %d\n", n, Square(n))
 	fmt.Printf("%d 的立方是: %d\n", n, Cube(n))
+	fmt.Printf("%d 的四次方是: %d\n", n, Quartic(n))
 }

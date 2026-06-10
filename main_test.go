@@ -47,3 +47,26 @@ func TestCube(t *testing.T) {
 		})
 	}
 }
+
+func TestQuartic(t *testing.T) {
+	tests := []struct {
+		name string
+		n    int
+		want int
+	}{
+		{"正数", 5, 625},
+		{"负数", -3, 81},
+		{"零", 0, 0},
+		{"一", 1, 1},
+		{"负一", -1, 1},
+		{"较大数", 100, 100000000},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			if got := Quartic(tt.n); got != tt.want {
+				t.Errorf("Quartic(%d) = %d, want %d", tt.n, got, tt.want)
+			}
+		})
+	}
+}
